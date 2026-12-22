@@ -239,4 +239,48 @@ document.getElementById('ticket-form').addEventListener('submit', async e => {
   }
 });
 
+const PREVIEW_TABS = {
+  flashing: [
+    ['Auto Flasher (Any ROM 1 Click)', 'USB OTG'],
+    ['Partition Image Flasher (boot / init_boot)', 'Both Slots ✓'],
+    ['GSI Flasher (FastbootD / Super / VBMeta)', 'Safe Mode']
+  ],
+  partition: [
+    ['Flash One Image (.img)', 'Direct Bulk'],
+    ['Extract boot / init_boot / dtbo from .zip', 'RMO_Extracted'],
+    ['Active Slot Switch (Slot A ↔ Slot B)', 'Fastboot']
+  ],
+  sideload: [
+    ['ADB Sideload (OTA / GApps / Magisk ZIP)', 'Recovery'],
+    ['Quick Action: Enter Sideload Mode', 'USB OTG'],
+    ['Quick Action: Reboot System', 'ADB / FB']
+  ],
+  tools: [
+    ['Command Runner (...fastboot command)', 'Live Output'],
+    ['Root & Unroot Terminal (Magisk / KSU)', 'Boot Check'],
+    ['Format Data & Live RMO Log Export', 'TXT / JSON']
+  ]
+};
+
+function renderPreviewTab(key) {
+  const container = document.getElementById('preview-tab-content');
+  if (!container) return;
+  const rows = PREVIEW_TABS[key] || PREVIEW_TABS.flashing;
+  container.innerHTML = rows.map(([title, tag]) => `
+    <div class="preview-item">
+      <span>${title}</span>
+      <span class="preview-tag">${tag}</span>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.ptab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPreviewTab(btn.dataset.ptab);
+  });
+});
+
+renderPreviewTab('flashing');
 loadCatalog();
