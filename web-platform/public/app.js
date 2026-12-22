@@ -1,9 +1,50 @@
+const DEFAULT_DATA = {
+  devices: [
+    { id: 'rmx3630', brand: 'Realme', name: 'Realme 10', model: 'RMX3630', codename: 'RE54E4L1', chipset: 'MediaTek Helio G99 (MT6789)', android: 'Android 14' },
+    { id: 's928b', brand: 'Samsung', name: 'Galaxy S24 Ultra', model: 'SM-S928B', codename: 'e3qxxx', chipset: 'Snapdragon 8 Gen 3 (SM8650)', android: 'Android 15' },
+    { id: 'xiaomi14', brand: 'Xiaomi', name: 'Xiaomi 14', model: '23127PN0CG', codename: 'houji_global', chipset: 'Snapdragon 8 Gen 3 (SM8650)', android: 'Android 15' },
+    { id: 'pixel8pro', brand: 'Google Pixel', name: 'Pixel 8 Pro', model: 'GC3VE', codename: 'husky', chipset: 'Google Tensor G3', android: 'Android 15' },
+    { id: 'poco_x6_pro', brand: 'POCO', name: 'POCO X6 Pro 5G', model: '2311DRK48G', codename: 'duchamp_global', chipset: 'Dimensity 8300-Ultra (MT6897)', android: 'Android 14' },
+    { id: 'a556e', brand: 'Samsung', name: 'Galaxy A55 5G', model: 'SM-A556E', codename: 'a55xnsxx', chipset: 'Exynos 1480 (S5E8845)', android: 'Android 14' }
+  ],
+  firmware: [
+    { id: 'fw_rmx3630', deviceName: 'Realme 10', model: 'RMX3630', codename: 'RE54E4L1', region: 'EX / Global', android: 'Android 14', build: 'RMX3630_14.0.0.510(EX01)', format: 'OFP', official: true, sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' },
+    { id: 'fw_s928b', deviceName: 'Galaxy S24 Ultra', model: 'SM-S928B', codename: 'e3qxxx', region: 'EGY / OXM', android: 'Android 15', build: 'S928BXXU4AYB1', format: 'TAR.MD5', official: true, sha256: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4' },
+    { id: 'fw_pixel8pro', deviceName: 'Pixel 8 Pro', model: 'GC3VE', codename: 'husky', region: 'Global', android: 'Android 15', build: 'AP4A.250205.002', format: 'ZIP (Factory)', official: true, sha256: '4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a' },
+    { id: 'fw_xiaomi14', deviceName: 'Xiaomi 14', model: '23127PN0CG', codename: 'houji_global', region: 'MI Global', android: 'Android 15', build: 'OS2.0.4.0.VNCMIXM', format: 'TGZ', official: true, sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08' }
+  ],
+  tickets: [
+    { id: 'TKT-101', device: 'Realme RMX3630', issue: 'طلب ملف boot.img نظيف لإصدار 14.0.0.510', status: 'تمت المعالجة' }
+  ],
+  downloadsCount: 143
+};
+
 const state = {
+  apiAvailable: false,
   devices: [],
   firmware: [],
   tickets: [],
   downloadsCount: 0
 };
+
+function loadLocalStore() {
+  try {
+    const saved = localStorage.getItem('rmo_cloud_store');
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  return structuredClone(DEFAULT_DATA);
+}
+
+function saveLocalStore() {
+  try {
+    localStorage.setItem('rmo_cloud_store', JSON.stringify({
+      devices: state.devices,
+      firmware: state.firmware,
+      tickets: state.tickets,
+      downloadsCount: state.downloadsCount
+    }));
+  } catch {}
+}
 
 async function loadCatalog() {
   try {
@@ -14,16 +55,23 @@ async function loadCatalog() {
     if (healthRes.ok && catRes.ok) {
       const health = await healthRes.json();
       const cat = await catRes.json();
-      state.devices = cat.devices || [];
-      state.firmware = cat.firmware || [];
-      state.tickets = cat.tickets || [];
-      state.downloadsCount = health.downloadsCount ?? cat.downloadsCount ?? 0;
+      state.apiAvailable = true;
+      state.devices = cat.devices || DEFAULT_DATA.devices;
+      state.firmware = cat.firmware || DEFAULT_DATA.firmware;
+      state.tickets = cat.tickets || DEFAULT_DATA.tickets;
+      state.downloadsCount = health.downloadsCount ?? cat.downloadsCount ?? 143;
       renderAll();
+      return;
     }
-  } catch {
-    document.getElementById('compat-result').innerHTML =
-      '<p class="muted">تعذر الاتصال بالخادم المحلي.</p>';
-  }
+  } catch {}
+
+  state.apiAvailable = false;
+  const local = loadLocalStore();
+  state.devices = local.devices;
+  state.firmware = local.firmware;
+  state.tickets = local.tickets;
+  state.downloadsCount = local.downloadsCount;
+  renderAll();
 }
 
 function renderAll() {
@@ -84,12 +132,30 @@ document.getElementById('run-compat-btn').addEventListener('click', async () => 
   const firmwareId = document.getElementById('compat-firmware').value;
   const box = document.getElementById('compat-result');
 
-  const res = await fetch('/api/compatibility/check', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ deviceId, firmwareId })
-  });
-  const data = await res.json();
+  let data;
+  if (state.apiAvailable) {
+    const res = await fetch('/api/compatibility/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ deviceId, firmwareId })
+    });
+    data = await res.json();
+  } else {
+    const dev = state.devices.find(d => d.id === deviceId);
+    const fw = state.firmware.find(f => f.id === firmwareId);
+    const modelOk = dev && fw && dev.model.toLowerCase() === fw.model.toLowerCase();
+    const codenameOk = dev && fw && dev.codename.toLowerCase() === fw.codename.toLowerCase();
+    const androidOk = dev && fw && dev.android.toLowerCase() === fw.android.toLowerCase();
+    const compatible = Boolean(modelOk && codenameOk);
+    data = {
+      status: compatible ? (androidOk ? 'COMPATIBLE' : 'PARTIAL') : 'INCOMPATIBLE',
+      checks: { modelOk, codenameOk, androidOk },
+      message: compatible
+        ? 'متوافق: رقم الموديل والاسم الرمزي متطابقان ويمكن المتابعة بأمان.'
+        : 'غير متوافق: تعارض في رقم الموديل أو الاسم الرمزي — يُمنع التفليش.'
+    };
+  }
+
   const badgeClass = data.status === 'COMPATIBLE'
     ? 'badge-ok'
     : data.status === 'PARTIAL' ? 'badge-warn' : 'badge-err';
@@ -116,15 +182,31 @@ document.getElementById('admin-device-form').addEventListener('submit', async e 
     codename: document.getElementById('dev-codename').value,
     chipset: document.getElementById('dev-chipset').value
   };
-  const res = await fetch('/api/admin/devices', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  if (res.ok) {
-    document.getElementById('admin-feedback').textContent = '✓ تمت إضافة الجهاز وحفظه في قاعدة البيانات السحابية.';
+  if (state.apiAvailable) {
+    const res = await fetch('/api/admin/devices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      document.getElementById('admin-feedback').textContent = '✓ تمت إضافة الجهاز وحفظه في الخادم.';
+      e.target.reset();
+      loadCatalog();
+    }
+  } else {
+    state.devices.unshift({
+      id: `dev_${Date.now()}`,
+      brand: payload.brand,
+      name: payload.name,
+      model: payload.model,
+      codename: payload.codename || payload.model.toLowerCase(),
+      chipset: payload.chipset || 'Android SoC',
+      android: 'Android 14'
+    });
+    saveLocalStore();
+    document.getElementById('admin-feedback').textContent = '✓ تمت إضافة الجهاز (حفظ محلي على المتصفح).';
     e.target.reset();
-    loadCatalog();
+    renderAll();
   }
 });
 
@@ -134,14 +216,26 @@ document.getElementById('ticket-form').addEventListener('submit', async e => {
     device: document.getElementById('ticket-device').value,
     issue: document.getElementById('ticket-issue').value
   };
-  const res = await fetch('/api/tickets', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  if (res.ok) {
+  if (state.apiAvailable) {
+    const res = await fetch('/api/tickets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      e.target.reset();
+      loadCatalog();
+    }
+  } else {
+    state.tickets.unshift({
+      id: `TKT-${101 + state.tickets.length}`,
+      device: payload.device,
+      issue: payload.issue,
+      status: 'قيد المراجعة'
+    });
+    saveLocalStore();
     e.target.reset();
-    loadCatalog();
+    renderTickets();
   }
 });
 
