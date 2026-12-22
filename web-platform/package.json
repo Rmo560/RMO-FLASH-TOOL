@@ -1,0 +1,14 @@
+{
+  "name": "rmo-flash-tool-web",
+  "version": "2.0.0",
+  "description": "RMO FLASH TOOL — Official Website, APK Distribution & Cloud Maintenance Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

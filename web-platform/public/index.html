@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMO FLASH TOOL — منصة صيانة وتفليش أجهزة Android الاحترافية</title>
+  <meta name="description" content="المنصة الرسمية لتطبيق RMO FLASH TOOL: تفليش عبر USB OTG Fastboot، استخراج صور الروم، التحقق من SHA-256، إدارة الروت والأقسام، وبوابة التوافق السحابية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" id="nav-brand">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text">
+          <strong>RMO FLASH TOOL</strong>
+          <small>منصة الصيانة السحابية</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#features" id="nav-features">المميزات</a>
+        <a href="#compatibility" id="nav-compatibility">فحص التوافق</a>
+        <a href="#firmware" id="nav-firmware">مركز الرومات</a>
+        <a href="#admin" id="nav-admin">لوحة الإدارة</a>
+        <a href="#deploy" id="nav-deploy">النشر والتشغيل</a>
+      </nav>
+      <a href="/download/rmo-flash-tool.apk" class="btn btn-primary btn-sm" id="header-download-btn">تحميل APK</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">الإصدار v2.0.0 • Android 8.0+ • USB OTG</p>
+          <h1>منصة صيانة وتفليش جميع أجهزة Android من مكان واحد</h1>
+          <p class="lead">
+            تحكم كامل في أوضاع Fastboot وADB Sideload عبر كابل OTG، استخراج صور النظام من ملفات الروم، إدارة الروت (Magisk / KernelSU / APatch)، وفحص التوافق الذكي قبل التفليش لحماية الأجهزة.
+          </p>
+          <div class="hero-actions">
+            <a href="/download/rmo-flash-tool.apk" class="btn btn-primary" id="hero-download-btn">
+              تحميل التطبيق APK (17 MB)
+            </a>
+            <a href="#compatibility" class="btn btn-secondary" id="hero-check-btn">
+              فحص توافق الروم
+            </a>
+          </div>
+          <div class="hero-metrics" id="server-metrics">
+            <div class="metric">
+              <strong id="metric-devices">--</strong>
+              <span>أجهزة موثّقة</span>
+            </div>
+            <div class="metric">
+              <strong id="metric-firmware">--</strong>
+              <span>حزم رسمية</span>
+            </div>
+            <div class="metric">
+              <strong id="metric-downloads">--</strong>
+              <span>مرات التحميل</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="معاينة قدرات النظام">
+          <div class="panel-header">
+            <span class="status-dot"></span>
+            <span class="mono">RMO_CORE_ENGINE :: READY</span>
+          </div>
+          <ul class="capability-list">
+            <li>
+              <span class="cap-title">USB OTG Fastboot Protocol</span>
+              <span class="cap-desc">نقل مباشر لصور boot / init_boot / vbmeta / recovery وتبديل فتحات A/B</span>
+            </li>
+            <li>
+              <span class="cap-title">GSI &amp; Partition Flasher</span>
+              <span class="cap-desc">دعم FastbootD والأقسام الديناميكية Super مع خيار Both Slots</span>
+            </li>
+            <li>
+              <span class="cap-title">ROM ZIP Image Extractor</span>
+              <span class="cap-desc">استخراج فوري لصور التمهيد والريكفري مع حساب تجزئة SHA-256</span>
+            </li>
+            <li>
+              <span class="cap-title">Universal Root Terminal</span>
+              <span class="cap-desc">تجهيز وفحص صور الإقلاع النظيفة والمعدّلة لـ Magisk وKernelSU</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>الأدوات والمحركات المدمجة</h2>
+          <p>أربعة تبويبات عملية تغنيك عن الحاسوب في أعمال الصيانة الميدانية</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>التفليش (Flashing)</h3>
+            <p>تفليش حزم الروم الكاملة أو صور الأقسام المنفردة، ودعم تفليش أنظمة GSI عبر FastbootD مع تحكم كامل في خيارات المسح وVBMeta.</p>
+          </article>
+          <article class="card">
+            <h3>الأقسام (Partition)</h3>
+            <p>اختيار ملف `.img` لتفليشه مباشرة أو استخراج `boot.img` و`init_boot.img` و`dtbo.img` من أرشيف `.zip` بضغطة واحدة.</p>
+          </article>
+          <article class="card">
+            <h3>التحميل الجانبي (Sideload)</h3>
+            <p>تجهيز حزم التحديثات الرسمية OTA وGApps وMagisk لإرسالها في وضع Recovery Sideload مع أزرار إعادة التشغيل السريعة.</p>
+          </article>
+          <article class="card">
+            <h3>الأدوات والروت (Tools)</h3>
+            <p>منفّذ أوامر Fastboot المباشر، مدير الروت وإلغاء الروت، تبديل الفتحة النشطة `Slot A / Slot B`، وتهيئة البيانات بأمان.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compatibility" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>نظام التوافق الذكي السحابي</h2>
+          <p>تحقق من تطابق الموديل والاسم الرمزي وإصدار النظام قبل أي عملية تفليش</p>
+        </div>
+        <div class="compat-box">
+          <div class="compat-controls">
+            <label for="compat-device">الجهاز المستهدف</label>
+            <select id="compat-device"></select>
+
+            <label for="compat-firmware">حزمة البرامج الثابتة (ROM)</label>
+            <select id="compat-firmware"></select>
+
+            <button type="button" class="btn btn-primary" id="run-compat-btn">فحص التوافق الآن</button>
+          </div>
+          <div class="compat-result" id="compat-result" aria-live="polite">
+            <p class="muted">اختر الجهاز وحزمة الروم ثم اضغط على «فحص التوافق الآن».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="firmware" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>مركز الرومات الموثّقة</h2>
+          <p>بحث فوري برقم الموديل أو الاسم الرمزي أو البصمة</p>
+        </div>
+        <div class="search-bar">
+          <input type="search" id="firmware-search" placeholder="ابحث باسم الجهاز، الموديل (مثل RMX3630)، أو رقم البناء..." />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الجهاز</th>
+                <th>الموديل</th>
+                <th>المنطقة</th>
+                <th>الإصدار</th>
+                <th>رقم البناء</th>
+                <th>الصيغة</th>
+                <th>SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="firmware-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section section-alt">
+      <div class="container two-col">
+        <div class="panel-card">
+          <h3>لوحة إضافة جهاز جديد للقاعدة السحابية</h3>
+          <form id="admin-device-form" class="stack-form">
+            <input type="text" id="dev-brand" placeholder="الشركة (مثل: Xiaomi)" required />
+            <input type="text" id="dev-name" placeholder="اسم الهاتف (مثل: Redmi Note 14)" required />
+            <input type="text" id="dev-model" placeholder="رقم الموديل (مثل: 24115RN8EG)" required />
+            <input type="text" id="dev-codename" placeholder="الاسم الرمزي (Codename)" />
+            <input type="text" id="dev-chipset" placeholder="المعالج (Chipset)" />
+            <button type="submit" class="btn btn-primary" id="add-device-btn">إضافة الجهاز للخادم</button>
+          </form>
+          <p id="admin-feedback" class="feedback"></p>
+        </div>
+
+        <div class="panel-card">
+          <h3>تذاكر الدعم الفني وطلبات الملفات</h3>
+          <form id="ticket-form" class="stack-form">
+            <input type="text" id="ticket-device" placeholder="موديل الجهاز" required />
+            <input type="text" id="ticket-issue" placeholder="وصف المشكلة أو الملف المطلوب" required />
+            <button type="submit" class="btn btn-secondary" id="submit-ticket-btn">إرسال تذكرة دعم</button>
+          </form>
+          <ul id="tickets-list" class="tickets-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>طرق نشر وتشغيل الموقع</h2>
+          <p>المشروع جاهز للتشغيل محلياً أو على أي استضافة سحابية بدون اعتماديات معقدة</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>1. التشغيل المحلي (Node.js)</h3>
+            <pre class="code-block">cd RmoFlashToolWeb
+node server.js
+# يفتح على http://localhost:3000</pre>
+          </article>
+          <article class="card">
+            <h3>2. النشر عبر Docker</h3>
+            <pre class="code-block">docker build -t rmo-flash-web .
+docker run -d -p 3000:3000 rmo-flash-web</pre>
+          </article>
+          <article class="card">
+            <h3>3. استضافات مجانية (Render / Railway)</h3>
+            <p>ارفع مجلد <code>RmoFlashToolWeb</code> إلى GitHub ثم اربطه بـ Render أو Railway بأمر التشغيل <code>npm start</code>.</p>
+          </article>
+          <article class="card">
+            <h3>4. استضافة ثابتة (Netlify / Cloudflare Pages)</h3>
+            <p>اسحب مجلد <code>public/</code> مباشرة إلى Netlify Drop أو Cloudflare Pages مع تحميل مباشر لملف الـ APK.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>RMO FLASH TOOL — جميع أجهزة Android. منصة إصلاح احترافية واحدة.</p>
+      <p class="mono">v2.0.0 • Official Cloud Portal</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

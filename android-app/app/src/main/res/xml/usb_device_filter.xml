@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Qualcomm EDL / Diag / Fastboot -->
+    <usb-device vendor-id="1478" />
+    <!-- Google ADB / Fastboot / Pixel -->
+    <usb-device vendor-id="6353" />
+    <!-- MediaTek Preloader / VCOM / BROM -->
+    <usb-device vendor-id="3725" />
+    <!-- Samsung Download Mode / Odin / MTP -->
+    <usb-device vendor-id="1256" />
+    <!-- Xiaomi / Redmi / POCO -->
+    <usb-device vendor-id="10007" />
+    <!-- OPPO / Realme / OnePlus -->
+    <usb-device vendor-id="8921" />
+    <usb-device vendor-id="10800" />
+</resources>

@@ -1,0 +1,158 @@
+{
+  "devices": [
+    {
+      "id": "rmx3630",
+      "brand": "Realme",
+      "name": "Realme 10",
+      "model": "RMX3630",
+      "codename": "RE54E4L1",
+      "chipset": "MediaTek Helio G99 (MT6789)",
+      "android": "Android 14",
+      "abSlots": true,
+      "formats": [
+        "OFP",
+        "OZIP",
+        "ZIP",
+        "IMG"
+      ]
+    },
+    {
+      "id": "s928b",
+      "brand": "Samsung",
+      "name": "Galaxy S24 Ultra",
+      "model": "SM-S928B",
+      "codename": "e3qxxx",
+      "chipset": "Snapdragon 8 Gen 3 (SM8650)",
+      "android": "Android 15",
+      "abSlots": false,
+      "formats": [
+        "TAR",
+        "TAR.MD5",
+        "BIN"
+      ]
+    },
+    {
+      "id": "xiaomi14",
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14",
+      "model": "23127PN0CG",
+      "codename": "houji_global",
+      "chipset": "Snapdragon 8 Gen 3 (SM8650)",
+      "android": "Android 15",
+      "abSlots": true,
+      "formats": [
+        "TGZ",
+        "ZIP",
+        "payload.bin"
+      ]
+    },
+    {
+      "id": "pixel8pro",
+      "brand": "Google Pixel",
+      "name": "Pixel 8 Pro",
+      "model": "GC3VE",
+      "codename": "husky",
+      "chipset": "Google Tensor G3",
+      "android": "Android 15",
+      "abSlots": true,
+      "formats": [
+        "ZIP (Factory)",
+        "ZIP (OTA)",
+        "IMG"
+      ]
+    },
+    {
+      "id": "poco_x6_pro",
+      "brand": "POCO",
+      "name": "POCO X6 Pro 5G",
+      "model": "2311DRK48G",
+      "codename": "duchamp_global",
+      "chipset": "Dimensity 8300-Ultra (MT6897)",
+      "android": "Android 14",
+      "abSlots": true,
+      "formats": [
+        "TGZ",
+        "ZIP",
+        "payload.bin"
+      ]
+    },
+    {
+      "id": "a556e",
+      "brand": "Samsung",
+      "name": "Galaxy A55 5G",
+      "model": "SM-A556E",
+      "codename": "a55xnsxx",
+      "chipset": "Exynos 1480 (S5E8845)",
+      "android": "Android 14",
+      "abSlots": false,
+      "formats": [
+        "TAR",
+        "TAR.MD5"
+      ]
+    }
+  ],
+  "firmware": [
+    {
+      "id": "fw_rmx3630",
+      "deviceName": "Realme 10",
+      "model": "RMX3630",
+      "codename": "RE54E4L1",
+      "region": "EX / Global",
+      "android": "Android 14",
+      "build": "RMX3630_14.0.0.510(EX01)",
+      "size": "4.82 GB",
+      "format": "OFP",
+      "official": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fw_s928b",
+      "deviceName": "Galaxy S24 Ultra",
+      "model": "SM-S928B",
+      "codename": "e3qxxx",
+      "region": "EGY / OXM",
+      "android": "Android 15",
+      "build": "S928BXXU4AYB1",
+      "size": "13.40 GB",
+      "format": "TAR.MD5",
+      "official": true,
+      "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+    },
+    {
+      "id": "fw_pixel8pro",
+      "deviceName": "Pixel 8 Pro",
+      "model": "GC3VE",
+      "codename": "husky",
+      "region": "Global",
+      "android": "Android 15",
+      "build": "AP4A.250205.002",
+      "size": "2.78 GB",
+      "format": "ZIP (Factory)",
+      "official": true,
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+    },
+    {
+      "id": "fw_xiaomi14",
+      "deviceName": "Xiaomi 14",
+      "model": "23127PN0CG",
+      "codename": "houji_global",
+      "region": "MI Global",
+      "android": "Android 15",
+      "build": "OS2.0.4.0.VNCMIXM",
+      "size": "6.15 GB",
+      "format": "TGZ",
+      "official": true,
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "TKT-101",
+      "device": "Realme RMX3630",
+      "issue": "طلب ملف boot.img نظيف لإصدار 14.0.0.510",
+      "status": "تمت المعالجة",
+      "createdAt": "2026-12-22"
+    }
+  ],
+  "downloadsCount": 143
+}
